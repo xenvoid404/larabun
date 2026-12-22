@@ -1,3 +1,5 @@
+import { toResponse } from '../http/response';
+
 export type Handler = (ctx: any) => unknown;
 
 export class RouteDefinition {
@@ -27,7 +29,7 @@ export class Router {
   mount(elysia: any) {
     for (const route of this.routes) {
       for (const method of route.methods) {
-        elysia.route(method, route.uri, route.action);
+        elysia.route(method, route.uri, async (ctx: any) => toResponse(await route.action(ctx)));
       }
     }
   }

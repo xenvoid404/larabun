@@ -9,7 +9,7 @@
   "scripts": {
     "fmt": "bun fmt",
     "check": "bun check",
-    "lint": "bun lint"
+    "lint": "bun lint --quiet"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
