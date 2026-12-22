@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#app/*": "./app/*.ts",
     "#routes": "./routes/*.ts"
   },
   "scripts": {
     "fmt": "bun fmt",
     "check": "bun check",
-    "lint": "bun lint"
+    "lint": "bun lint --quiet"
   },
   "dependencies": {
     "elysia": "^1.4.34",
