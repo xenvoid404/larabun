@@ -1,6 +1,7 @@
+import { HttpRequest } from '../http/http-request';
 import { toResponse } from '../http/response';
 
-export type Handler = (ctx: any) => unknown;
+export type Handler = (request: HttpRequest) => unknown;
 
 export class RouteDefinition {
   constructor(
@@ -29,7 +30,11 @@ export class Router {
   mount(elysia: any) {
     for (const route of this.routes) {
       for (const method of route.methods) {
-        elysia.route(method, route.uri, async (ctx: any) => toResponse(await route.action(ctx)));
+        elysia.route(method, route.uri, async (ctx: any) => {
+          const body = ctx.body !== null && typeof ctx.body === 'object' ? ctx.body : {};
+          const request = new HttpRequest(ctx.request, ctx.params, ctx.query, body);
+          return toResponse(await route.action(request));
+        });
       }
     }
   }
