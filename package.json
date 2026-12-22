@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "workspaces": [
-    "framework/"
+    "framework/",
+    "skeleton/"
   ],
   "engines": {
     "bun": ">=1.5.0"

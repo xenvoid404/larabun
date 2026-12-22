@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "skeleton",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#routes": "./routes/*.ts"
+  },
+  "scripts": {
+    "fmt": "bun fmt",
+    "check": "bun check",
+    "lint": "bun lint"
+  },
+  "dependencies": {
+    "elysia": "^1.4.34",
+    "larabun": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "packageManager": "bun"
+}

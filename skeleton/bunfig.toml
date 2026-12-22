@@ -1,0 +1,31 @@
+[test]
+coverage = true
+coverageThreshold = 0.9
+coverageReporter = ["text", "lcov"]
+coverageDir = "coverage"
+clearMocks = true
+onlyFailures = true
+
+[lint]
+typeAware = true
+ignorePatterns = ["node_modules/"]
+
+[lint.categories]
+correctness = "warn"
+suspicious = "warn"
+perf = "warn"
+
+[fmt]
+printWidth = 120
+singleQuote = true
+sortImports = true
+sortPackageJson = true
+jsdoc = true
+svelte = true
+ignorePatterns = ["node_modules/"]
+
+[fmt.sortTailwindcss]
+stylesheet = "./resources/css/app.css"
+
+[install]
+registry = "https://registry.npmjs.org"
