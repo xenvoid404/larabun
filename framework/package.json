@@ -11,6 +11,9 @@
     "check": "bun check",
     "lint": "bun lint --quiet"
   },
+  "dependencies": {
+    "elysia": "^1.4.34"
+  },
   "devDependencies": {
     "@types/bun": "^1.5.0",
     "typescript": "^7.1.2"

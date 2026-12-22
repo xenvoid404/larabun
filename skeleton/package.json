@@ -13,7 +13,6 @@
     "lint": "bun lint --quiet"
   },
   "dependencies": {
-    "elysia": "^1.4.34",
     "larabun": "workspace:*"
   },
   "devDependencies": {
