@@ -1,9 +1,9 @@
 import { Application, HttpKernel } from 'larabun';
 import '../routes/web';
-import { Greeter } from '#app/services/greeter';
+import { Kernel } from '#app/http/kernel';
 
 const app = new Application();
-app.singleton(Greeter, () => new Greeter());
+app.singleton(HttpKernel, (app) => new Kernel(app));
 
 const elysia = await app.make(HttpKernel).createServer();
 elysia.listen(5173);

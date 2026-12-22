@@ -8,3 +8,10 @@ export class HttpException extends Error {
     this.name = 'HttpException';
   }
 }
+
+export class ValidationException extends HttpException {
+  constructor(readonly errors: Record<string, string[]>) {
+    super(422, 'Data permintaan tidak valid');
+    this.name = 'ValidationException';
+  }
+}

@@ -2,9 +2,13 @@ import { Application } from '../foundation/application';
 import { type RouteContext, RouteDefinition, Router, router as defaultRouter } from '../routing/router';
 import { ExceptionHandler } from './exception-handler';
 import { HttpException } from './exceptions';
+import { FormRequest } from './form-request';
 import { HttpRequest } from './http-request';
+import { isMiddlewareClass, type MiddlewareLike, type Next } from './middleware';
 
 export class HttpKernel {
+  protected middleware: MiddlewareLike[] = [];
+
   constructor(
     readonly app: Application,
     readonly router: Router = defaultRouter,
@@ -30,8 +34,8 @@ export class HttpKernel {
     const handler = this.app.make(ExceptionHandler);
     let request: HttpRequest | undefined;
     try {
-      request = this.makeRequest(ctx);
-      return await this.toResponse(await this.dispatch(route, request));
+      request = this.makeRequest(route, ctx);
+      return await this.pipeline(request, route);
     } catch (err) {
       handler.report(err);
       return handler.render(err, request ?? ctx.request);
@@ -49,11 +53,27 @@ export class HttpKernel {
     if (typeof result === 'object') return Response.json(result);
     return new Response(String(result));
   }
-  protected makeRequest(ctx: RouteContext): HttpRequest {
+  protected makeRequest(route: RouteDefinition, ctx: RouteContext): HttpRequest {
+    const RequestClass = route.formRequest ?? HttpRequest;
     const body = ctx.body !== null && typeof ctx.body === 'object' ? (ctx.body as Record<string, unknown>) : {};
-    return new HttpRequest(ctx.request, ctx.params ?? {}, ctx.query ?? {}, body);
+    return new RequestClass(ctx.request, ctx.params ?? {}, ctx.query ?? {}, body);
+  }
+  protected pipeline(request: HttpRequest, route: RouteDefinition): Promise<Response> {
+    const destination: Next = async (req) => this.toResponse(await this.dispatch(route, req));
+    const stack = [...this.middleware, ...route.stack];
+
+    const run = stack.reduceRight<Next>(
+      (next, middleware) => async (req) => this.toResponse(await this.callMiddleware(middleware, req, next)),
+      destination,
+    );
+    return run(request);
+  }
+  protected callMiddleware(middleware: MiddlewareLike, request: HttpRequest, next: Next): unknown {
+    return isMiddlewareClass(middleware) ? this.app.make(middleware).handle(request, next) : middleware(request, next);
   }
   private async dispatch(route: RouteDefinition, request: HttpRequest): Promise<unknown> {
+    if (request instanceof FormRequest) await request.validate();
+
     const { action } = route;
     if (typeof action === 'function') return action(request);
 
