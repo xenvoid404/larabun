@@ -17,8 +17,8 @@ export interface ClientBuildResult {
 }
 
 export async function buildClient({ root, views, dev = true }: ClientBuildOptions): Promise<ClientBuildResult> {
-  const clientDir = join(root, '.nusa/client');
-  const outDir = join(root, '.nusa/public/build');
+  const clientDir = join(root, '.larabun/client');
+  const outDir = join(root, '.larabun/public/build');
   await rm(clientDir, { recursive: true, force: true });
   await rm(outDir, { recursive: true, force: true });
   await mkdir(clientDir, { recursive: true });

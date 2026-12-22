@@ -1,0 +1,40 @@
+# Dependencies & Package Managers
+node_modules
+node_modules.bun
+
+# Build Outputs
+.larabun
+bin
+dist
+out
+*.tgz
+
+# Code Coverage
+coverage
+*.lcov
+
+# Logs File & Dir
+logs
+_.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# Environment File
+.env
+.env.*
+!.env.example
+
+# IDE & System Files
+.idea
+.vscode
+*.suo
+*.tsbuildinfo
+*.ntvs*
+*.njsproj
+*.sln
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.cache
+.DS_Store
+Thumbs.db
