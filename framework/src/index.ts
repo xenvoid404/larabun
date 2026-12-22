@@ -8,3 +8,4 @@ export { Middleware, type MiddlewareLike, type MiddlewareFn, type Next } from '.
 export { FormRequest } from './http/form-request';
 export { view } from './view/view-result';
 export { ViewFactory } from './view/view-factory';
+export { buildClient } from './build/client-builder';

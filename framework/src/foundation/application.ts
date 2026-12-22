@@ -5,6 +5,8 @@ export class Application {
   private readonly bindings = new Map<Token, { factory: Factory<unknown>; shared: boolean }>();
   private readonly resolved = new Map<Token, unknown>();
 
+  readonly assets: Record<string, string> = {};
+
   constructor(readonly basePath: string = process.cwd()) {
     this.instance(Application, this);
   }

@@ -8,6 +8,11 @@ import { FormRequest } from './form-request';
 import { HttpRequest } from './http-request';
 import { isMiddlewareClass, type MiddlewareLike, type Next } from './middleware';
 
+const MIME: Record<string, string> = {
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+};
+
 export class HttpKernel {
   protected middleware: MiddlewareLike[] = [];
 
@@ -30,6 +35,24 @@ export class HttpKernel {
 
     this.router.mount(elysia, (route, ctx) => this.handle(route, ctx));
     return elysia;
+  }
+
+  async listen(port = 5173, hostname = '127.0.0.1'): Promise<void> {
+    const elysia = await this.createServer();
+    Bun.serve({ port, hostname, fetch: (request) => this.fetch(request, elysia) });
+    console.log(`http://127.0.0.1:${port}`);
+  }
+  async fetch(request: Request, elysia: { handle(request: Request): Promise<Response> }): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    const file = this.app.assets[pathname];
+
+    if (file && (request.method === 'GET' || request.method === 'HEAD')) {
+      const type = MIME[pathname.split('.').pop() ?? ''];
+      return new Response(Bun.file(file), {
+        headers: { ...(type ? { 'Content-Type': type } : {}), 'Cache-Control': 'no-cache' },
+      });
+    }
+    return elysia.handle(request);
   }
 
   async handle(route: RouteDefinition, ctx: RouteContext): Promise<Response> {

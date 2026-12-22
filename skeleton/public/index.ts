@@ -1,14 +1,22 @@
-import { Application, HttpKernel, ViewFactory } from 'larabun';
+import { Application, buildClient, HttpKernel, ViewFactory } from 'larabun';
 import '../routes/web';
+import { join } from 'node:path';
+
 import { Kernel } from '#app/http/kernel';
 
 import template from '../resources/views/app.html' with { type: 'text' };
-import welcome from '../resources/views/welcome.svelte';
+import Welcome from '../resources/views/pages/welcome.svelte';
 
-const app = new Application();
+const root = join(import.meta.dir, '..');
+
+const app = new Application(root);
 app.singleton(HttpKernel, (app) => new Kernel(app));
-app.instance(ViewFactory, new ViewFactory({ views: { welcome }, template }));
-const elysia = await app.make(HttpKernel).createServer();
-elysia.listen(5173);
 
-console.log('http://127.0.0.1:5173');
+const { scripts, assets } = await buildClient({
+  root,
+  views: { 'pages.welcome': join(root, 'resources/views/pages/welcome.svelte') },
+});
+Object.assign(app.assets, assets);
+app.instance(ViewFactory, new ViewFactory({ views: { 'pages.welcome': Welcome }, template, scripts }));
+
+await app.make(HttpKernel).listen(5173);

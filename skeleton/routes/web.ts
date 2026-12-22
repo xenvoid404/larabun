@@ -36,7 +36,7 @@ Route.get('/private', () => {
 Route.post('/posts', [PostController, 'store']).request(StorePostRequest);
 
 Route.get('/', () =>
-  view('welcome', {
+  view('pages.welcome', {
     appName: 'Larabun',
     items: ['satu', 'dua', 'tiga'],
     note: '<b>tidak boleh tebal</b>',

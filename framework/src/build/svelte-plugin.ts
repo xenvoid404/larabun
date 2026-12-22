@@ -1,7 +1,7 @@
 import type { BunPlugin } from 'bun';
 import { compile, compileModule } from 'svelte/compiler';
 
-export function sveltePlugin(generate: 'client' | 'server', dev: false): BunPlugin {
+export function sveltePlugin(generate: 'client' | 'server', dev: boolean = false): BunPlugin {
   return {
     name: 'larabun-svelte',
     setup(build) {
