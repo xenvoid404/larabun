@@ -5,6 +5,7 @@
   "type": "module",
   "imports": {
     "#app/*": "./app/*.ts",
+    "#resources/*": "./resources/views/*",
     "#routes": "./routes/*.ts"
   },
   "scripts": {
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
+    "svelte": "^5.63.0",
     "typescript": "^7.1.2"
   },
   "engines": {

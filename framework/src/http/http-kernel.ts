@@ -1,5 +1,7 @@
 import { Application } from '../foundation/application';
 import { type RouteContext, RouteDefinition, Router, router as defaultRouter } from '../routing/router';
+import { ViewFactory } from '../view/view-factory';
+import { ViewResult } from '../view/view-result';
 import { ExceptionHandler } from './exception-handler';
 import { HttpException } from './exceptions';
 import { FormRequest } from './form-request';
@@ -44,6 +46,8 @@ export class HttpKernel {
 
   async toResponse(result: unknown): Promise<Response> {
     if (result instanceof Response) return result;
+    if (result instanceof ViewResult)
+      return this.app.make(ViewFactory).render(result.name, result.props, result.status);
     if (result === null || result === undefined) return new Response(null, { status: 204 });
     if (typeof result === 'string') {
       return new Response(result, {

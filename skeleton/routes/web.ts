@@ -1,4 +1,4 @@
-import { abort, redirect, Route } from 'larabun';
+import { abort, redirect, Route, view } from 'larabun';
 
 import { HelloController } from '#app/http/controllers/hello.controller';
 import { PostController } from '#app/http/controllers/post.controller';
@@ -34,3 +34,12 @@ Route.get('/private', () => {
 }).middleware(() => new Response('blocked', { status: 403 }));
 
 Route.post('/posts', [PostController, 'store']).request(StorePostRequest);
+
+Route.get('/', () =>
+  view('welcome', {
+    appName: 'Larabun',
+    items: ['satu', 'dua', 'tiga'],
+    note: '<b>tidak boleh tebal</b>',
+  }),
+);
+Route.get('/missing-view', () => view('TidakAda'));
