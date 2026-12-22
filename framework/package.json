@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "larabun",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "fmt": "bun fmt",
+    "check": "bun check",
+    "lint": "bun lint"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "packageManager": "bun"
+}

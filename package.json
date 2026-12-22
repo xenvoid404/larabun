@@ -1,0 +1,13 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "Larabun Monorepo",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "framework/"
+  ],
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "packageManager": "bun"
+}
