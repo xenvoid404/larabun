@@ -1,3 +1,5 @@
+import { isAbsolute, join } from 'node:path';
+
 import { Application } from '../foundation/application';
 import { type RouteContext, RouteDefinition, Router, router as defaultRouter } from '../routing/router';
 import { ViewFactory } from '../view/view-factory';
@@ -47,8 +49,9 @@ export class HttpKernel {
     const file = this.app.assets[pathname];
 
     if (file && (request.method === 'GET' || request.method === 'HEAD')) {
+      const path = isAbsolute(file) ? file : join(import.meta.dir, file);
       const type = MIME[pathname.split('.').pop() ?? ''];
-      return new Response(Bun.file(file), {
+      return new Response(Bun.file(path), {
         headers: { ...(type ? { 'Content-Type': type } : {}), 'Cache-Control': 'no-cache' },
       });
     }

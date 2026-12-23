@@ -1,14 +1,26 @@
+import { ViewFactory } from '../view/view-factory';
+import type { Manifest } from './manifest';
+
 export type Token<T = any> = string | symbol | (abstract new (...args: any[]) => T);
 type Factory<T> = (app: Application) => T;
 
 export class Application {
+  private static current?: Application;
+
   private readonly bindings = new Map<Token, { factory: Factory<unknown>; shared: boolean }>();
   private readonly resolved = new Map<Token, unknown>();
 
   readonly assets: Record<string, string> = {};
 
+  manifest?: Manifest;
+
   constructor(readonly basePath: string = process.cwd()) {
     this.instance(Application, this);
+  }
+
+  static getInstance(): Application {
+    if (!Application.current) throw new Error('Aplikasi belum dibuat.');
+    return Application.current;
   }
 
   instance<T>(token: Token<T>, value: T): this {
@@ -34,5 +46,15 @@ export class Application {
       throw new Error(`Tidak ada binding terdaftar untuk [${String(token)}]`);
     }
     return value;
+  }
+
+  loadManifest(manifest: Manifest): this {
+    this.manifest = manifest;
+    Object.assign(this.assets, manifest.assets);
+    this.instance(
+      ViewFactory,
+      new ViewFactory({ views: manifest.views, template: manifest.template, scripts: manifest.scripts }),
+    );
+    return this;
   }
 }

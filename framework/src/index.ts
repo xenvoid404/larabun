@@ -9,3 +9,4 @@ export { FormRequest } from './http/form-request';
 export { view } from './view/view-result';
 export { ViewFactory } from './view/view-factory';
 export { buildClient } from './build/client-builder';
+export { type Manifest } from './foundation/manifest';
